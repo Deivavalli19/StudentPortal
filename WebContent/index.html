@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Information Portal</title>
+<link rel="stylesheet" href="style.css"> <!-- only used for the Poppins font -->
+<style>
+html { scroll-behavior: smooth; }
+
+/* ---------- Navbar ---------- */
+.hp-nav {
+    background: #0b3560; color: #fff; padding: 0 48px; height: 82px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 10;
+}
+.hp-brand { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; color: #fff; }
+.hp-links { display: flex; gap: 36px; }
+.hp-links a { color: #fff; font-size: 16px; padding: 8px 0; border-bottom: 2px solid transparent; }
+.hp-links a:hover, .hp-links a.active { color: #4aa8ff; border-bottom-color: #4aa8ff; }
+
+/* ---------- Hero ---------- */
+.hp-hero {
+    min-height: 500px; padding: 50px 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    /* ===== HERO PHOTO: put your image at WebContent/img/hero.jpg ===== */
+    background:
+        linear-gradient(90deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 65%),
+        url('img/hero.jpg') center/cover no-repeat,
+        linear-gradient(180deg, #a9d6ff, #e6f3ff);   /* shown if the photo is missing */
+}
+.hp-hero-text { max-width: 560px; margin-left: 12%; }
+.hp-hero-text h1 { font-size: 54px; line-height: 1.08; color: #0b3560; font-weight: 700; margin-bottom: 20px; }
+.hp-hero-text p { font-size: 18px; color: #12263f; line-height: 1.6; margin-bottom: 22px; }
+.hp-tagline { font-size: 26px; font-style: italic; color: #0b3b8f; font-family: 'Brush Script MT', 'Segoe Script', cursive; }
+.hp-tagline::after { content: ""; display: block; width: 74px; height: 3px; background: #0b3b8f; margin-top: 8px; margin-left: 110px; }
+
+/* ---------- Get Started card ---------- */
+.hp-card {
+    background: #fff; border-radius: 12px; padding: 28px 26px; width: 400px; max-width: 100%;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.2); margin-right: 5%;
+}
+.hp-card h2 { text-align: center; font-size: 24px; color: #0b3560; }
+.hp-card .hp-sub { text-align: center; font-size: 14px; color: #6b7280; margin: 6px 0 22px; }
+.hp-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    color: #fff; padding: 20px 22px; border-radius: 8px; margin-bottom: 16px;
+    font-size: 17px; font-weight: 500; transition: transform .12s ease, box-shadow .12s ease;
+}
+.hp-btn:last-child { margin-bottom: 0; }
+.hp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
+.hp-btn .left { display: flex; align-items: center; gap: 16px; }
+.hp-btn .ico { font-size: 22px; }
+.hp-btn.student { background: #1d6fe0; }
+.hp-btn.register { background: #229a64; }
+.hp-btn.admin { background: #6a4fc4; }
+
+/* ---------- About ---------- */
+.hp-about { background: #fff; padding: 50px 48px; text-align: center; }
+.hp-about h2 { font-size: 28px; color: #0b3560; margin-bottom: 12px; }
+.hp-about p { max-width: 720px; margin: 0 auto; color: #4b5563; line-height: 1.7; font-size: 15px; }
+
+/* ---------- Features ---------- */
+.hp-features { background: #f7f9fc; padding: 56px 48px 64px; text-align: center; }
+.hp-features h2 { font-size: 32px; color: #0b3560; }
+.hp-features .hp-sub { color: #6b7280; margin: 8px 0 40px; font-size: 17px; }
+.hp-grid { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+.hp-feature { width: 170px; }
+.hp-circle {
+    width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 34px;
+}
+.hp-feature h3 { font-size: 16px; color: #0b3560; margin-bottom: 8px; }
+.hp-feature p { font-size: 13px; color: #6b7280; line-height: 1.6; }
+.c1 { background: #dbeafe; } .c2 { background: #d5f2e3; } .c3 { background: #e4defa; }
+.c4 { background: #ffe9c7; } .c5 { background: #d3effa; } .c6 { background: #fde0e4; }
+
+/* ---------- Footer ---------- */
+.hp-footer {
+    background: #0b3560; color: #fff; padding: 30px 48px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.hp-footer .name { font-size: 18px; font-weight: 500; }
+.hp-footer .copy { font-size: 12px; opacity: .75; margin-top: 4px; }
+.hp-footer .right { font-size: 13px; opacity: .85; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+    .hp-nav { padding: 0 20px; height: auto; flex-direction: column; gap: 10px; padding-top: 14px; padding-bottom: 12px; }
+    .hp-links { gap: 20px; }
+    .hp-hero { flex-direction: column; padding: 36px 20px; }
+    .hp-hero-text { margin-left: 0; }
+    .hp-hero-text h1 { font-size: 38px; }
+    .hp-card { margin-right: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="hp-nav">
+    <a href="#home" class="hp-brand">
+        <svg width="46" height="46" viewBox="0 0 64 64">
+            <polygon points="32,10 60,24 32,38 4,24" fill="#fff"/>
+            <path d="M16 31v13c0 4 7 8 16 8s16-4 16-8V31l-16 8z" fill="#fff"/>
+            <rect x="55" y="25" width="3" height="16" fill="#fff"/>
+        </svg>
+        Student Information Portal
+    </a>
+    <div class="hp-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hp-hero" id="home">
+    <div class="hp-hero-text">
+        <h1>Student<br>Information Portal</h1>
+        <p>Access your academic details, manage your profile and stay connected with your institution &mdash; all in one place.</p>
+        <div class="hp-tagline">Your Future &nbsp;&bull;&nbsp; Our Priority</div>
+    </div>
+
+    <div class="hp-card">
+        <h2>Get Started</h2>
+        <div class="hp-sub">Choose your login type</div>
+        <a class="hp-btn student" href="login.html">
+            <span class="left"><span class="ico">&#127891;</span> Student Login</span><span>&rarr;</span>
+        </a>
+        <a class="hp-btn register" href="register.html">
+            <span class="left"><span class="ico">&#10133;</span> Student Registration</span><span>&rarr;</span>
+        </a>
+        <a class="hp-btn admin" href="login.html?role=admin">
+            <span class="left"><span class="ico">&#9881;</span> Admin Login</span><span>&rarr;</span>
+        </a>
+    </div>
+</div>
+
+<!-- About -->
+<div class="hp-about" id="about">
+    <h2>About the Portal</h2>
+    <p>The Student Information Portal brings your marks, attendance and college announcements together in one secure dashboard. Students register under their program, and the admin keeps every record up to date from a single panel.</p>
+</div>
+
+<!-- Features -->
+<div class="hp-features" id="features">
+    <h2>Our Features</h2>
+    <div class="hp-sub">Everything you need, right at your fingertips</div>
+    <div class="hp-grid">
+        <div class="hp-feature"><div class="hp-circle c1">&#128100;</div><h3>Profile Management</h3><p>View your personal and program details</p></div>
+        <div class="hp-feature"><div class="hp-circle c2">&#127891;</div><h3>Academic Records</h3><p>Check your marks and results</p></div>
+        <div class="hp-feature"><div class="hp-circle c3">&#128197;</div><h3>Attendance</h3><p>Track your attendance for every course</p></div>
+        <div class="hp-feature"><div class="hp-circle c4">&#128226;</div><h3>Announcements</h3><p>Stay updated with the latest notices</p></div>
+        <div class="hp-feature"><div class="hp-circle c5">&#128221;</div><h3>Exam Information</h3><p>View exam schedules and details</p></div>
+        <div class="hp-feature"><div class="hp-circle c6">&#128101;</div><h3>Admin Panel</h3><p>Manage students, marks and attendance</p></div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="hp-footer" id="contact">
+    <div>
+        <div class="name">Student Information Portal</div>
+        <div class="copy">&copy; 2026. All rights reserved. &nbsp;|&nbsp; Contact: admin@example.com</div>
+    </div>
+    <div class="right">Learn &nbsp;|&nbsp; Grow &nbsp;|&nbsp; Achieve</div>
+</div>
+
+</body>
+</html>
